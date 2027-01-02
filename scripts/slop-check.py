@@ -182,7 +182,7 @@ TRANSITIONS = re.compile(
 
 def strip_noise(text):
     """Blank out fenced code and inline code so we only lint prose."""
-    text = re.sub(r"(?ms)^```.*?^```", lambda m: "\n" * m.group(0).count("\n"), text)
+    text = re.sub(r"(?ms)^(```|~~~).*?^\1", lambda m: "\n" * m.group(0).count("\n"), text)
     return re.sub(r"`[^`\n]+`", " ", text)
 
 
